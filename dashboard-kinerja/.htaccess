@@ -1,0 +1,40 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Protect internal/legacy folders and legacy PHP scripts inside /api
+    RewriteRule ^(legacy-php|config|includes|database)(/|$) - [F,L]
+    RewriteRule ^api/.*\.php$ - [F,L]
+    RewriteRule ^api/?$ - [F,L]
+
+    # Handle Authorization & XSRF Headers
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Map legacy .php bookmarks seamlessly to unified Laravel routes
+    RewriteRule ^login\.php$ /dashboard-kinerja/login [L,R=302]
+    RewriteRule ^logout\.php$ /dashboard-kinerja/logout [L,R=302]
+    RewriteRule ^peta\.php$ /dashboard-kinerja/peta [L,R=302]
+    RewriteRule ^gedung\.php$ /dashboard-kinerja/gedung [L,R=302]
+    RewriteRule ^smart-ikpa\.php$ /dashboard-kinerja/smart-ikpa [L,R=302]
+    RewriteRule ^anggaran\.php$ /dashboard-kinerja/anggaran [L,R=302]
+    RewriteRule ^komposisi\.php$ /dashboard-kinerja/komposisi [L,R=302]
+    RewriteRule ^partisipasi\.php$ /dashboard-kinerja/partisipasi [L,R=302]
+    RewriteRule ^(kelola-data|users)\.php$ /dashboard-kinerja/kelola-crud [L,R=302]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Unified Laravel Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

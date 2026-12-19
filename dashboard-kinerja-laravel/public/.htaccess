@@ -1,0 +1,4 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ /dashboard-kinerja/$1 [L,R=302]
+</IfModule>

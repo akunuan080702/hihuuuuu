@@ -1,0 +1,5 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/?(.*)$ /dashboard-kinerja/$1 [L,R=302]
+    RewriteRule ^(.*)$ /dashboard-kinerja/$1 [L,R=302]
+</IfModule>
